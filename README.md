@@ -1,16 +1,11 @@
 # 《论坛坞》
 
+> 《论坛坞》是一个 Discourse 论坛客户端，支持在应用内浏览多个 Discourse 社区。
+
 ## 官网
 
 - 中国（主站）：https://www.xuxiaowei.com.cn
 - 国际（备用）：https://www.xuxiaowei.io
-
-## 作者
-
-> 徐晓伟 <xuxiaowei@xuxiaowei.com.cn>
-
-- 哔哩哔哩：https://space.bilibili.com/198580655
-- GitHub：https://github.com/xuxiaowei-com-cn
 
 ## 应用商店
 
@@ -18,6 +13,27 @@
 2. 华为安卓应用市场：https://appgallery.huawei.com/app/C119327635
 3. Google Play：https://play.google.com/store/apps/details?id=io.xuxiaowei.android
 
+## 文档
+
+- [《论坛坞》支持的 Discourse 论坛域名列表](./SUPPORTED-DOMAINS.md)
+
+## 仓库
+
+> <https://cnb.cool/xuxiaowei.io/discourse-app-release> 仓库为主仓库，发布产物会同步到以下同名镜像仓库：
+
+- Gitee：<https://gitee.com/xuxiaowei-io/discourse-app-release>
+- GitHub：<https://github.com/xuxiaowei-io/discourse-app-release>
+- GitLab：<https://gitlab.com/xuxiaowei-io/discourse-app-release>
+- GitLink：<https://gitlink.org.cn/xuxiaowei-io/discourse-app-release>
+- GitCode：<https://gitcode.com/xuxiaowei-io/discourse-app-release>
+
 ## 赞助
 
-- https://www.xuxiaowei.com.cn/t/317
+> 如果这个项目对你有帮助，欢迎赞助支持持续维护：https://www.xuxiaowei.com.cn/t/317
+
+## 作者
+
+> 徐晓伟 <xuxiaowei@xuxiaowei.com.cn>
+
+- 哔哩哔哩：https://space.bilibili.com/198580655
+- GitHub：https://github.com/xuxiaowei-com-cn
