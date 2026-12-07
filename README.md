@@ -37,3 +37,4 @@
 
 - 哔哩哔哩：https://space.bilibili.com/198580655
 - GitHub：https://github.com/xuxiaowei-com-cn
+- Gitee：https://gitee.com/xuxiaowei-com-cn
