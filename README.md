@@ -13,6 +13,14 @@
 2. 华为安卓应用市场：https://appgallery.huawei.com/app/C119327635
 3. Google Play：https://play.google.com/store/apps/details?id=io.xuxiaowei.android
 
+## 商品
+
+> 《论坛坞 Pro》一次买断，解锁不限论坛域名与不限账号
+
+1. 支持华为安卓手机购买（基于应用商店账号）
+2. 支持华为鸿蒙手机购买（基于应用商店账号）
+3. 支持 Google Play 购买
+
 ## 文档
 
 - [《论坛坞》支持的 Discourse 论坛域名列表](./SUPPORTED-DOMAINS.md)
