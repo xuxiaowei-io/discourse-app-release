@@ -24,6 +24,7 @@
 ## 文档
 
 - [《论坛坞》支持的 Discourse 论坛域名列表](./SUPPORTED-DOMAINS.md)
+- [《论坛坞》APP 证书说明](https://www.xuxiaowei.com.cn/t/1650)
 
 ## 仓库
 
