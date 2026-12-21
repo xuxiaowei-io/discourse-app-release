@@ -71,6 +71,7 @@ main:
             auth_type: https
             username: ${GITCODE_SYNC_USERNAME}
             password: ${GITCODE_SYNC_TOKEN}
+
   # 手动触发（页面按钮，见 .cnb/web_trigger.yml）。
   # 6 条 pipeline 并发执行；只同步 RELEASE_SYNC_TARGETS 中选中的目标，
   # 未选中的目标在 .cnb/sync-release.sh 入口直接跳过；版本号必填。
