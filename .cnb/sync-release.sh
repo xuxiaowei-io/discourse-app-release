@@ -27,6 +27,9 @@
 #                         仅目标为 GitHub 时生效：true / false 覆盖发布的 make_latest；
 #                         不设置（或 web_trigger 选的 source）= 按源发布的 is_latest
 #   RELEASE_SYNC_ARGS     追加给 release-sync 的参数（如 "--dry-run --verbose"），可选
+#   RELEASE_SYNC_DOWNLOAD_REPO
+#                         Gitee 发布说明下载表格里引用的仓库地址（公开的发布仓库），
+#                         默认 https://cnb.cool/xuxiaowei.io/discourse-app-release
 #
 # 令牌（不写进本仓库，由 .cnb.yml 的 imports 从 discourse-app-envs 引入；只走环境变量）：
 #   源仓库：CNB_SOURCE_TOKEN / CNB_RELEASE_TOKEN / CNB_SYNC_TOKEN，最后回退 CNB_TOKEN。
@@ -45,9 +48,14 @@
 #   - 同步目标可多选、默认全选；未选中的目标在脚本入口直接跳过；
 #   - GitLab 目标把附件上传到 Generic Package Registry，再创建指向通用包的 Release Link；
 #     同名 package file 先删除后上传，软件包名默认 discourse-app、版本为发布 tag；
+#   - Gitee 不支持上传 Release 附件：publish-apk 会生成下载表格，但表格里的「源仓库」
+#     是私有仓库 discourse-app，外部打不开；publish-apk 跑完后由
+#     .cnb/gitee-release-links.mjs 把表格里的仓库地址改成公开的发布仓库（见上）；
 #   - publish-apk 以 alpha dist-tag 安装到临时目录后执行，不污染工作区；
 #   - 令牌只作为环境变量传给子进程，不出现在命令行参数与日志里。
 set -euo pipefail
+
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
 SOURCE_REPO="${RELEASE_SYNC_SOURCE:-https://cnb.cool/xuxiaowei.io/discourse-app}"
 TARGET_REPO="${1:-${RELEASE_SYNC_TARGET:-}}"
@@ -224,3 +232,19 @@ if [ "${#extra_args[@]}" -gt 0 ]; then
 fi
 
 "${cmd[@]}"
+
+# Gitee 不支持上传 Release 附件：publish-apk 生成的下载表格把「源仓库」写成了私有仓库
+# discourse-app（外部打不开），而同一批附件在公开的发布仓库里也有。这里把表格里的
+# 仓库地址改成公开的发布仓库（RELEASE_SYNC_DOWNLOAD_REPO）。
+if [ "$platform" = 'Gitee' ]; then
+  gitee_repo="${TARGET_REPO#*://}"
+  gitee_repo="${gitee_repo#*/}"
+  gitee_repo="${gitee_repo%.git}"
+  gitee_repo="${gitee_repo%/}"
+  log ''
+  log "修正 Gitee 发布说明的下载仓库地址: ${RELEASE_SYNC_DOWNLOAD_REPO:-https://cnb.cool/xuxiaowei.io/discourse-app-release}"
+  GITEE_TOKEN="$target_token" \
+    GITEE_REPO="$gitee_repo" \
+    RELEASE_REPO_URL="${RELEASE_SYNC_DOWNLOAD_REPO:-https://cnb.cool/xuxiaowei.io/discourse-app-release}" \
+    node "${SCRIPT_DIR}/gitee-release-links.mjs" --tag "$TAG"
+fi
