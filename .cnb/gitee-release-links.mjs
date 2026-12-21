@@ -58,6 +58,10 @@ export function rewriteGiteeReleaseBody(body, { releaseRepoUrl = DEFAULT_RELEASE
     .join(`${releaseUrl}/`)
     .split(`源仓库 ${SOURCE_SLUG}`)
     .join(`源仓库 ${releaseUrl}`)
+    // Gitee 会把紧跟在链接后面的「）」也当成链接的一部分，链接就打不开了；
+    // 所以「源仓库 <链接>」与右括号之间留一个空格。
+    .split(`源仓库 ${releaseUrl}）`)
+    .join(`源仓库 ${releaseUrl} ）`)
   if (next === block) {
     return body
   }
