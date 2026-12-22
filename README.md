@@ -12,6 +12,7 @@
 1. 华为鸿蒙应用市场：https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www
 2. 华为安卓应用市场：https://appgallery.huawei.com/app/C119327635
 3. Google Play：https://play.google.com/store/apps/details?id=io.xuxiaowei.android
+4. Apple iOS 应用商店：https://apps.apple.com/cn/app/id6824755407
 
 ## 商品
 
