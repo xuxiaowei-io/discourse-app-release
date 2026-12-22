@@ -19,6 +19,8 @@
 > 《论坛坞 Pro》一次买断，解锁不限论坛域名与不限账号
 >
 > 早鸟价：<https://pay.xuxiaowei.com.cn>
+>
+> 周年庆，限时免费获取方式：<https://www.xuxiaowei.com.cn/g/1st-anniv-inviter>
 
 1. 支持华为安卓手机购买（基于应用商店账号）
 2. 支持华为鸿蒙手机购买（基于应用商店账号）
