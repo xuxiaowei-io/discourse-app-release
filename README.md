@@ -7,6 +7,10 @@
 - 中国（主站）：https://www.xuxiaowei.com.cn
 - 国际（备用）：https://www.xuxiaowei.io
 
+## 下载安装量统计
+
+- APP 下载安装量统计：<https://app.xuxiaowei.com.cn/>
+
 ## 应用商店
 
 1. 华为鸿蒙应用市场：https://appgallery.huawei.com/app/detail?id=io.xuxiaowei.www
